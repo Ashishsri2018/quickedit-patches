@@ -10,17 +10,16 @@ plugins {
     alias(libs.plugins.animalsniffer)
 }
 
-group = "app.template"
+group = "app.quickedit"
 
 patches {
-    // TODO: Update this section with your project details.
     about {
-        name = "UserXYZ Patches"
-        description = "Patches for apps I like"
-        source = "git@github.com:UserXYZ/morphe-patches.git"
-        author = "Awesome dev"
-        contact = "na"
-        website = "na"
+        name = "QuickEdit Patches"
+        description = "Patches for QuickEdit Text Editor"
+        source = "https://github.com/Ashishsri2018/quickedit-patches"
+        author = "Ashishsri2018"
+        contact = "https://github.com/Ashishsri2018/quickedit-patches/issues"
+        website = "https://github.com/Ashishsri2018/quickedit-patches"
         license = "GPLv3"
     }
 }
