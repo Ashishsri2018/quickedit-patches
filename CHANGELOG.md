@@ -1,3 +1,9 @@
+## [1.0.2](https://github.com/Ashishsri2018/quickedit-patches/compare/v1.0.1...v1.0.2) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* restore exit and save-success dialogs ([b5251f8](https://github.com/Ashishsri2018/quickedit-patches/commit/b5251f8550ec894c8ecdba6132320433f21e6ac3))
+
 ## [1.0.1](https://github.com/Ashishsri2018/quickedit-patches/compare/v1.0.0...v1.0.1) (2026-12-19)
 
 ### 🚀 Updated App Support
