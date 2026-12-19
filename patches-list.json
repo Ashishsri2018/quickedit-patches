@@ -1,10 +1,10 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "patches": [
     {
       "name": "Remove ads",
-      "description": "Disables banner, interstitial, native and app-open ads, and removes ad-related permissions.",
+      "description": "Disables Google Mobile Ads initialization, UMP consent, and banner, interstitial, native and app-open ads; removes ad-related permissions and metadata.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -20,7 +20,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.12.11",
+              "version": "1.12.13",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 24,
@@ -49,7 +49,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.12.11",
+              "version": "1.12.13",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 24,

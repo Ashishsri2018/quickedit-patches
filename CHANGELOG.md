@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/Ashishsri2018/quickedit-patches/compare/v1.0.0...v1.0.1) (2026-12-19)
+
+### 🚀 Updated App Support
+
+* support QuickEdit 1.12.13 ([52badb9](https://github.com/Ashishsri2018/quickedit-patches/commit/52badb9a3a414325ab6e79f36926c60f5bc0f5fb))
+
 ## 1.0.0 (2026-12-18)
 
 ### ✨ New Features
