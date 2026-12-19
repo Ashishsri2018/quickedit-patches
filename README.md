@@ -4,9 +4,9 @@ Patches for [QuickEdit Text Editor](https://www.apkmirror.com/apk/rhythm-softwar
 
 ## About
 
-This patch bundle targets QuickEdit Text Editor **1.12.11** (`versionCode 281`, package `com.rhmsoft.edit`):
+This patch bundle targets QuickEdit Text Editor **1.12.13** (`versionCode 286`, package `com.rhmsoft.edit`):
 
-- **Remove ads** — disables banner, interstitial, native and app-open ads, and removes ad-related permissions and metadata.
+- **Remove ads** — disables Google Mobile Ads initialization, UMP consent, and banner, interstitial, native and app-open ads; removes ad-related permissions, activities and metadata.
 - **Remove telemetry** — disables Firebase Analytics, Crashlytics, Remote Config, Sessions and Installations, and Facebook Audience Network initialization.
 
 Both patches are enabled by default.
@@ -19,7 +19,7 @@ Click the button below, or manually add this repo URL to Morphe Manager: https:/
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
-Download the **APKM bundle** for QuickEdit Text Editor 1.12.11 (Android 7.0+), universal/nodpi variant, from APKMirror. Do not use split APKs or a different version.
+Download the **APKM bundle** for QuickEdit Text Editor 1.12.13 (Android 7.0+), universal/nodpi variant, from APKMirror. Do not use split APKs or a different version.
 
 ## Patches list
 

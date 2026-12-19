@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Morphe patch bundle for QuickEdit Text Editor 1.12.11 (`com.rhmsoft.edit`, `versionCode 281`).
+Morphe patch bundle for QuickEdit Text Editor 1.12.13 (`com.rhmsoft.edit`, `versionCode 286`).
 Two patches: `Remove ads` and `Remove telemetry`, in `patches/src/main/kotlin/app/quickedit/patches/`.
 
 ## Commands
@@ -33,4 +33,4 @@ Two patches: `Remove ads` and `Remove telemetry`, in `patches/src/main/kotlin/ap
 
 ## Detailed notes
 
-`notes.md` contains hard-won reverse-engineering facts (which classes/methods are patched, manifest components removed/disabled, expected 6 changed classes), the manual apply smoke-test harness, and `aapt2`/`baksmali` verification commands. Read it before modifying patch behavior.
+`notes.md` contains hard-won reverse-engineering facts (which classes/methods are patched, manifest components removed/disabled, expected changed-class counts), the manual apply smoke-test harness, and `aapt2`/`baksmali` verification commands. Read it before modifying patch behavior.

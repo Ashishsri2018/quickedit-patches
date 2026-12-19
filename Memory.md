@@ -2,6 +2,14 @@
 
 Running log of session changes and achievements. Keep concise; newest entries on top.
 
+## 2026-12-19
+
+- Updated compatibility and both patches for QuickEdit 1.12.13 (`versionCode 286`), replacing all obsolete 1.12.11 fingerprints.
+- `Remove ads` now early-returns Google Mobile Ads initialization, UMP consent construction, all app-open/interstitial/native/banner load/show paths, and strips/disables the 1.12.13 ad manifest entries.
+- `Remove telemetry` now early-returns Firebase provider initialization, `FirebaseAnalytics.getInstance`, app analytics event logging, and Audience Network provider initialization, and removes/disables the corresponding manifest entries.
+- Verified the build, both patches together (10 changed classes), and each patch independently (6 ad classes, 4 telemetry classes) with manifest and partial bytecode inspection.
+- Documented the pre-existing 1.12.13 `SdkDexVerifier` cross-DEX failure caused by dangling Amazon PrivacyPass references and the `PerDexVerifier` test-harness workaround.
+
 ## 2026-12-18
 
 - Created `AGENTS.md` with build commands, repo conventions, and pointers to detailed notes.

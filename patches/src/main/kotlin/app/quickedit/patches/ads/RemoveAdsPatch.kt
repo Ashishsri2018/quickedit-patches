@@ -6,7 +6,11 @@ import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.util.returnEarly
 import app.quickedit.patches.shared.Constants.COMPATIBILITY_QUICKEDIT
 
-private const val FACEBOOK_AUDIENCE_NETWORK_PROVIDER = "com.facebook.ads.AudienceNetworkContentProvider"
+private val AD_COMPONENTS = setOf(
+    "com.facebook.ads.AudienceNetworkContentProvider",
+    "com.facebook.ads.AudienceNetworkActivity",
+    "com.google.android.libraries.ads.mobile.sdk.common.AdActivity",
+)
 
 private val AD_PERMISSIONS = setOf(
     "com.google.android.gms.permission.AD_ID",
@@ -15,59 +19,125 @@ private val AD_PERMISSIONS = setOf(
     "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
 )
 
-internal object BannerAdProviderFingerprint : Fingerprint(
-    definingClass = "Lcom/rhmsoft/edit/activity/MainApplication;",
-    name = "n",
-    returnType = "LLa;",
-    parameters = listOf("LLa\$a;")
-)
-
-internal object InterstitialAdProviderFingerprint : Fingerprint(
-    definingClass = "Lcom/rhmsoft/edit/activity/MainApplication;",
-    name = "p",
-    returnType = "LaK;"
-)
-
-internal object NativeAdProviderFingerprint : Fingerprint(
-    definingClass = "Lcom/rhmsoft/edit/activity/MainApplication;",
-    name = "r",
-    returnType = "LDX;"
-)
-
 internal object MobileAdsInitFingerprint : Fingerprint(
-    definingClass = "Lcom/rhmsoft/edit/activity/MainApplication\$a;",
-    name = "run",
-    returnType = "V"
+    definingClass = "Lkv0;",
+    name = "n",
+    returnType = "V",
+    parameters = listOf("Landroid/content/Context;", "LWE;", "LiM;")
+)
+
+internal object UmpConsentProviderFingerprint : Fingerprint(
+    definingClass = "Lcom/rhmsoft/edit/activity/MainApplication;",
+    name = "e",
+    returnType = "Lqt0;",
+    parameters = listOf("Lcom/rhmsoft/edit/activity/BaseApplication;")
 )
 
 internal object AppOpenAdLoadFingerprint : Fingerprint(
-    definingClass = "Lcom/rhmsoft/edit/activity/MainApplication\$c;",
-    name = "h",
-    returnType = "V"
+    definingClass = "LkM;",
+    name = "a",
+    returnType = "V",
+    parameters = listOf()
 )
 
 internal object AppOpenAdShowFingerprint : Fingerprint(
-    definingClass = "Lcom/rhmsoft/edit/activity/MainApplication\$c;",
-    name = "k",
+    definingClass = "LkM;",
+    name = "b",
     returnType = "V",
     parameters = listOf("Landroid/app/Activity;")
+)
+
+internal object InterstitialAdLoadFingerprint : Fingerprint(
+    definingClass = "LMF;",
+    name = "a",
+    returnType = "V",
+    parameters = listOf("Landroid/content/Context;")
+)
+
+internal object InterstitialAdShowFingerprint : Fingerprint(
+    definingClass = "LMF;",
+    name = "b",
+    returnType = "Z",
+    parameters = listOf("Landroid/app/Activity;")
+)
+
+internal object InAppAdShowFingerprint : Fingerprint(
+    definingClass = "LVQ;",
+    name = "b",
+    returnType = "V",
+    parameters = listOf("Lcom/rhmsoft/edit/activity/MainActivity;")
+)
+
+internal object InAppAdSelectFingerprint : Fingerprint(
+    definingClass = "LVQ;",
+    name = "c",
+    returnType = "V",
+    parameters = listOf("Lcom/rhmsoft/edit/activity/MainActivity;")
+)
+
+internal object NativeAdLoadFingerprint : Fingerprint(
+    definingClass = "LVQ;",
+    name = "d",
+    returnType = "V",
+    parameters = listOf("Landroid/content/Context;", "Z")
+)
+
+internal object InAppBannerLoadFingerprint : Fingerprint(
+    definingClass = "LVQ;",
+    name = "e",
+    returnType = "V",
+    parameters = listOf("Landroid/content/Context;", "Z")
+)
+
+internal object InAppAdDialogFingerprint : Fingerprint(
+    definingClass = "LVQ;",
+    name = "f",
+    returnType = "V",
+    parameters = listOf(
+        "Lcom/rhmsoft/edit/activity/MainActivity;",
+        "Lcom/rhmsoft/edit/view/TextEditor;"
+    )
+)
+
+internal object BannerAdLoadFingerprint : Fingerprint(
+    definingClass = "LqG;",
+    name = "f",
+    returnType = "V",
+    parameters = listOf("Landroid/app/Activity;", "Landroid/view/ViewGroup;")
+)
+
+internal object BannerAdScheduleFingerprint : Fingerprint(
+    definingClass = "LqG;",
+    name = "j",
+    returnType = "V",
+    parameters = listOf("Landroidx/fragment/app/FragmentActivity;", "Landroid/widget/LinearLayout;")
 )
 
 @Suppress("unused")
 val removeAdsPatch = patch(
     name = "Remove ads",
-    description = "Disables banner, interstitial, native and app-open ads, and removes ad-related permissions.",
+    description = "Disables Google Mobile Ads initialization, UMP consent, and banner, interstitial, native and app-open ads; removes ad-related permissions and metadata.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_QUICKEDIT)
 
     execute {
-        BannerAdProviderFingerprint.method.returnEarly(null)
-        InterstitialAdProviderFingerprint.method.returnEarly(null)
-        NativeAdProviderFingerprint.method.returnEarly(null)
         MobileAdsInitFingerprint.method.returnEarly()
+        UmpConsentProviderFingerprint.method.returnEarly(null)
+
         AppOpenAdLoadFingerprint.method.returnEarly()
         AppOpenAdShowFingerprint.method.returnEarly()
+        InterstitialAdLoadFingerprint.method.returnEarly()
+        InterstitialAdShowFingerprint.method.returnEarly(false)
+
+        InAppAdShowFingerprint.method.returnEarly()
+        InAppAdSelectFingerprint.method.returnEarly()
+        NativeAdLoadFingerprint.method.returnEarly()
+        InAppBannerLoadFingerprint.method.returnEarly()
+        InAppAdDialogFingerprint.method.returnEarly()
+
+        BannerAdLoadFingerprint.method.returnEarly()
+        BannerAdScheduleFingerprint.method.returnEarly()
 
         resourceXml("AndroidManifest.xml").use { manifest ->
             manifest.elements("uses-permission").toList()
@@ -78,9 +148,11 @@ val removeAdsPatch = patch(
                 .filter { it.attribute("android:name") == "com.google.android.gms.ads.APPLICATION_ID" }
                 .forEach { it.remove() }
 
-            manifest.elements("provider").toList()
-                .filter { it.attribute("android:name") == FACEBOOK_AUDIENCE_NETWORK_PROVIDER }
-                .forEach { it.setAttribute("android:enabled", "false") }
+            for (tag in listOf("provider", "activity")) {
+                manifest.elements(tag).toList()
+                    .filter { it.attribute("android:name").orEmpty() in AD_COMPONENTS }
+                    .forEach { it.setAttribute("android:enabled", "false") }
+            }
         }
     }
 }

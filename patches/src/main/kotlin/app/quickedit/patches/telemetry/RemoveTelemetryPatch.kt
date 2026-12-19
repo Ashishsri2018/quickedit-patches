@@ -30,15 +30,15 @@ internal object FirebaseInitProviderFingerprint : Fingerprint(
 )
 
 internal object AnalyticsInitFingerprint : Fingerprint(
-    definingClass = "LQ3;",
-    name = "a",
-    returnType = "V",
+    definingClass = "Lcom/google/firebase/analytics/FirebaseAnalytics;",
+    name = "getInstance",
+    returnType = "Lcom/google/firebase/analytics/FirebaseAnalytics;",
     parameters = listOf("Landroid/content/Context;")
 )
 
 internal object AnalyticsLogEventFingerprint : Fingerprint(
-    definingClass = "LQ3;",
-    name = "b",
+    definingClass = "Lx4;",
+    name = "C",
     returnType = "V",
     parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;")
 )
@@ -59,7 +59,7 @@ val removeTelemetryPatch = patch(
 
     execute {
         FirebaseInitProviderFingerprint.method.returnEarly(false)
-        AnalyticsInitFingerprint.method.returnEarly()
+        AnalyticsInitFingerprint.method.returnEarly(null)
         AnalyticsLogEventFingerprint.method.returnEarly()
         AudienceNetworkProviderFingerprint.method.returnEarly(false)
 

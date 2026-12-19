@@ -1,12 +1,12 @@
 # Architecture
 
-QuickEdit Morphe patch bundle (`com.rhmsoft.edit`, version 1.12.11 / versionCode 281). Single Gradle subproject `patches`; patch discovery and bundle packaging are handled by the `software.morphe.patches` plugin (`settings.gradle.kts`, version 2.3.1).
+QuickEdit Morphe patch bundle (`com.rhmsoft.edit`, version 1.12.13 / versionCode 286). Single Gradle subproject `patches`; patch discovery and bundle packaging are handled by the `software.morphe.patches` plugin (`settings.gradle.kts`, version 2.3.1).
 
 ## Components
 
 - `patches/src/main/kotlin/app/quickedit/patches/shared/Constants.kt` — single `Compatibility` (app/version/signature/icon color) referenced by every patch.
-- `patches/src/main/kotlin/app/quickedit/patches/ads/RemoveAdsPatch.kt` — top-level `removeAdsPatch`: fingerprints ad provider methods, inserts early returns (`returnEarly`), and edits `AndroidManifest.xml` via `resourceXml` (removes ad permissions/meta-data, disables Facebook provider).
-- `patches/src/main/kotlin/app/quickedit/patches/telemetry/RemoveTelemetryPatch.kt` — top-level `removeTelemetryPatch`: fingerprints Firebase/Analytics/Audience Network methods, inserts early returns, and disables telemetry manifest components.
+- `patches/src/main/kotlin/app/quickedit/patches/ads/RemoveAdsPatch.kt` — top-level `removeAdsPatch`: fingerprints Google Mobile Ads initialization, UMP consent construction, and all app-open/interstitial/native/banner ad loading and display methods; inserts early returns (`returnEarly`), and edits `AndroidManifest.xml` via `resourceXml` (removes ad permissions/meta-data and disables ad activities/provider).
+- `patches/src/main/kotlin/app/quickedit/patches/telemetry/RemoveTelemetryPatch.kt` — top-level `removeTelemetryPatch`: fingerprints Firebase provider initialization, Firebase Analytics initialization/event logging, and Audience Network provider initialization; inserts early returns, removes the install-referrer permission, and disables telemetry manifest components.
 - `patches/src/main/kotlin/util/PatchListGenerator.kt` — `generatePatchesList` codegen; loads the built `.mpp` via `loadPatchesFromJar` and writes root `patches-list.json`.
 - `patches/build.gradle.kts` — module metadata (`about`), `generatePatchesList` task, and the `buildAndroid` verification chain.
 - `extensions/proguard-rules.pro` — R8 keep rules referenced by `settings.gradle.kts` even though no extension module exists.
