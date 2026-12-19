@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-18T14:26:25",
-  "description": "## 1.0.0 (2026-12-18)\n\n### ✨ New Features\n\n* add QuickEdit ad and telemetry removal patches ([776435a](https://github.com/Ashishsri2018/quickedit-patches/commit/776435af1748cec35bbc997b7da06ab1d347e7d6))",
-  "download_url": "https://github.com/Ashishsri2018/quickedit-patches/releases/download/v1.0.0/patches-1.0.0.mpp",
+  "created_at": "2026-12-19T01:34:03",
+  "description": "## [1.0.1](https://github.com/Ashishsri2018/quickedit-patches/compare/v1.0.0...v1.0.1) (2026-12-19)\n\n### 🚀 Updated App Support\n\n* support QuickEdit 1.12.13 ([52badb9](https://github.com/Ashishsri2018/quickedit-patches/commit/52badb9a3a414325ab6e79f36926c60f5bc0f5fb))",
+  "download_url": "https://github.com/Ashishsri2018/quickedit-patches/releases/download/v1.0.1/patches-1.0.1.mpp",
   "signature_download_url": "",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
