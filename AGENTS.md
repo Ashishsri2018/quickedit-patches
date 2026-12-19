@@ -26,6 +26,8 @@ Two patches: `Remove ads` and `Remove telemetry`, in `patches/src/main/kotlin/ap
 
 ## Working rules
 
+- Never push to any remote (or trigger a release) without explicit user permission.
+- Beta-first releases: publish and test changes on `dev` as a prerelease first. Verify the beta for bugs, fix and re-test them, and only then promote to `main` for a stable release with explicit user approval.
 - Add code comments where non-obvious; do not add redundant comments.
 - Add tests where needed; there is no unit-test suite configured, so verify behavior with `buildAndroid`/`checkAndroidApi` and the smoke-test/verification steps in `notes.md`.
 - Docs-only changes should be committed with `[skip ci]` in the commit message (e.g. `docs: ... [skip ci]`).
