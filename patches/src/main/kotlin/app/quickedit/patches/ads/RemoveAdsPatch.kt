@@ -61,13 +61,6 @@ internal object InterstitialAdShowFingerprint : Fingerprint(
     parameters = listOf("Landroid/app/Activity;")
 )
 
-internal object InAppAdShowFingerprint : Fingerprint(
-    definingClass = "LVQ;",
-    name = "b",
-    returnType = "V",
-    parameters = listOf("Lcom/rhmsoft/edit/activity/MainActivity;")
-)
-
 internal object InAppAdSelectFingerprint : Fingerprint(
     definingClass = "LVQ;",
     name = "c",
@@ -87,16 +80,6 @@ internal object InAppBannerLoadFingerprint : Fingerprint(
     name = "e",
     returnType = "V",
     parameters = listOf("Landroid/content/Context;", "Z")
-)
-
-internal object InAppAdDialogFingerprint : Fingerprint(
-    definingClass = "LVQ;",
-    name = "f",
-    returnType = "V",
-    parameters = listOf(
-        "Lcom/rhmsoft/edit/activity/MainActivity;",
-        "Lcom/rhmsoft/edit/view/TextEditor;"
-    )
 )
 
 internal object BannerAdLoadFingerprint : Fingerprint(
@@ -130,11 +113,11 @@ val removeAdsPatch = patch(
         InterstitialAdLoadFingerprint.method.returnEarly()
         InterstitialAdShowFingerprint.method.returnEarly(false)
 
-        InAppAdShowFingerprint.method.returnEarly()
+        // VQ.b and VQ.f are intentionally not patched: they host the exit-confirmation
+        // and save-success dialogs. Ads never load because VQ.c/d/e are disabled below.
         InAppAdSelectFingerprint.method.returnEarly()
         NativeAdLoadFingerprint.method.returnEarly()
         InAppBannerLoadFingerprint.method.returnEarly()
-        InAppAdDialogFingerprint.method.returnEarly()
 
         BannerAdLoadFingerprint.method.returnEarly()
         BannerAdScheduleFingerprint.method.returnEarly()

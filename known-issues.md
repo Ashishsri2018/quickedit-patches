@@ -15,6 +15,7 @@ Project-specific caveats and Morphe patcher gotchas. Keep all caveats here rathe
 ## Target APK / fingerprints
 
 - Obfuscated QuickEdit classes live in the default package; fingerprints must use raw smali descriptors (`LkM;`, `LMF;`, `LVQ;`, `LqG;`, `Lkv0;`, `Lx4;`, etc.), not jadx's `defpackage.*`.
+- Do not early-return `LVQ.b` or `LVQ.f`: they host the exit-confirmation and save-success dialogs, not just ads. The exit handlers (`eM.c` for back-to-exit and `kB.c` for the exit menu) call `LVQ.b` and return before `finish()`; patching it makes both exit paths appear dead. `LVQ.f` replaces the save-success dialog/toast. Leave both intact and disable ad loading via `LVQ.c/d/e` and the ad loaders; the dialogs then show without ads.
 - Fingerprints target exact obfuscated members; changing them requires re-analyzing the target APK (see `notes.md`).
 - The base APK also has nested `assets/audience_network/classes*.dex`; patches do not inspect/modify those.
 - Decoded 1.12.13 base APK resources/dex live at `/tmp/qe-1.12.13/*` and the jadx extraction under `/tmp` can disappear on reset. The base APK came from the APKPure XAPK because the APKMirror download is Cloudflare-blocked; its MD5 matches the expected APKMirror base.

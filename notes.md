@@ -89,9 +89,11 @@ unzip -q /tmp/qe-1.12.13/patched-both.apk 'classes*.dex' -d /tmp/qe-1.12.13/patc
 baksmali d /tmp/qe-1.12.13/patched-dex/classes3.dex -o /tmp/qe-1.12.13/patched-smali 2>/dev/null || \
   baksmali d /tmp/qe-1.12.13/patched-dex/classes3.dex -o /tmp/qe-1.12.13/patched-smali
 # Inspect the start of each patched method for its early return.
+# VQ.b and VQ.f must still start with their original code (no return-void);
+# VQ.c, VQ.d, VQ.e and the other patched methods must start with the early return.
 
-# Final .mpp load check (jshell)
-PatchKt.loadPatchesFromJar(Collections.singleton(new File(".../patches-1.0.0.mpp")))
+# Final .mpp load check: run `:patches:generatePatchesList` in a temp copy of the repo
+# and confirm both patches list target 1.12.13; the task loads the built .mpp directly.
 ```
 
 ## Morphe patcher quirks / lessons
@@ -108,12 +110,13 @@ PatchKt.loadPatchesFromJar(Collections.singleton(new File(".../patches-1.0.0.mpp
 - The final APK has `classes.dex`, `classes2.dex`, and a generated `classes3.dex` containing the modified classes; `assets/audience_network/classes.dex` is unchanged.
 
 ## QuickEdit 1.12.13 reverse-engineering facts
-- Ads flow (all patched methods early-return):
+- Ads flow (patched methods early-return):
   - `Lkv0;->n(Context, WE, iM)V`: Google Mobile Ads SDK initialization called only from `P1` case 21 (the `MainApplication.onCreate` background thread).
   - `Lcom/rhmsoft/edit/activity/MainApplication;->e(BaseApplication)Lqt0;`: constructs the UMP/consent SDK wrapper (`qt0`); returning null makes `MainActivity` and `SettingsFragment` skip UMP calls and privacy UI.
   - `LkM.a()V`: loads the app-open ad (`ca-app-pub-3310607650977424/8554052958`); `LkM.b(Activity)V`: shows/reloads it.
   - `LMF.a(Context)V`: loads the interstitial (`ca-app-pub-3310607650977424/4669296538`); `LMF.b(Activity)Z`: shows it and may reload it.
-  - `LVQ.b(MainActivity)V` / `LVQ.f(MainActivity, TextEditor)V`: show native/banner ad dialogs; `LVQ.c(MainActivity)V`: chooses between native and banner ads; `LVQ.d(Context, Z)V`: loads native ad (`ca-app-pub-3310607650977424/9901515299`); `LVQ.e(Context, Z)V`: creates and loads an `AdView` (`ca-app-pub-3310607650977424/3636745455`). All five are patched.
+  - `LVQ.c(MainActivity)V`: selects between native and banner ads; `LVQ.d(Context, Z)V`: loads native ad (`ca-app-pub-3310607650977424/9901515299`); `LVQ.e(Context, Z)V`: creates and loads an `AdView` (`ca-app-pub-3310607650977424/3636745455`). These three are patched.
+  - `LVQ.b(MainActivity)V` and `LVQ.f(MainActivity, TextEditor)V` are intentionally left intact. They show the exit-confirmation dialog and the save-success dialog, respectively, with optional ad content. With `LVQ.c/d/e` and all ad loaders disabled, their ad fields stay null, so the dialogs work without ads. Early-returning `LVQ.b` breaks both the exit menu and double-back-to-exit because `eM.c`/`kB.c` return immediately after calling it, before `finish()`. Early-returning `LVQ.f` suppresses the save-success dialog and toast.
   - `LqG.f(Activity, ViewGroup)V`: creates an `AdView` and chooses ad unit IDs `3849459878`, `1592378764`, or `7794056695`; `LqG.j(FragmentActivity, LinearLayout)V`: removes an old `AdView` and posts a `Pa` runnable that calls `f`; both are patched. `LqG.k()V` is cleanup only and is left intact.
   - Ads manifest edits: remove `com.google.android.gms.permission.AD_ID`, `android.permission.ACCESS_ADSERVICES_{TOPICS,AD_ID,ATTRIBUTION}`; remove `com.google.android.gms.ads.APPLICATION_ID` metadata; disable `com.google.android.libraries.ads.mobile.sdk.common.AdActivity`, `com.facebook.ads.AudienceNetworkActivity`, and `com.facebook.ads.AudienceNetworkContentProvider`.
 - Telemetry flow:
