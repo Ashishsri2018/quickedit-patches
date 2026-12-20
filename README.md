@@ -24,11 +24,12 @@ Download the **APKM bundle** for QuickEdit Text Editor 1.12.13 (Android 7.0+), u
 ## Patches list
 
 <!-- PATCHES_START -->
-> **[v1.0.2](https://github.com/Ashishsri2018/quickedit-patches/releases/tag/v1.0.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.1.0-dev.1](https://github.com/Ashishsri2018/quickedit-patches/releases/tag/v1.1.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**5 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**QuickEdit Text Editor**](PATCHES.md#quickedit-text-editor-comrhmsoftedit) | 2 | `1.12.13` | [`com.rhmsoft.edit`](https://play.google.com/store/apps/details?id=com.rhmsoft.edit) |
+| 1 | [**HD Streamz**](PATCHES.md#hd-streamz-topicelectionsector) | 3 | `3.19-a` | [`topic.election.sector`](https://play.google.com/store/apps/details?id=topic.election.sector) |
+| 2 | [**QuickEdit Text Editor**](PATCHES.md#quickedit-text-editor-comrhmsoftedit) | 2 | `1.12.13` | [`com.rhmsoft.edit`](https://play.google.com/store/apps/details?id=com.rhmsoft.edit) |
 <!-- PATCHES_END -->
 
 ## Building locally

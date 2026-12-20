@@ -1,3 +1,9 @@
+## [1.1.0-dev.1](https://github.com/Ashishsri2018/quickedit-patches/compare/v1.0.2...v1.1.0-dev.1) (2026-12-20)
+
+### ✨ New Features
+
+* add HD Streamz 3.19-a patches ([f0591ab](https://github.com/Ashishsri2018/quickedit-patches/commit/f0591abccc877b5a34426709e6c03895af05be7b))
+
 ## [1.0.2](https://github.com/Ashishsri2018/quickedit-patches/compare/v1.0.1...v1.0.2) (2026-12-19)
 
 ### 🐛 Bug Fixes
