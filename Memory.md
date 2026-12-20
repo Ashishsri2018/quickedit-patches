@@ -2,6 +2,13 @@
 
 Running log of session changes and achievements. Keep concise; newest entries on top.
 
+## 2026-12-20
+
+- Added HD Streamz 3.19-a (`topic.election.sector`) support: `Remove ad permissions`, `Remove telemetry` and `Optimize` patches under `app/hdstreamz/patches/`.
+- Discovered the HD Streamz APK is packed (Ijiami-style `abcd` native loader, 5 stub classes, encrypted 5.3 MB payload in `classes.dex` with a tampered header): bytecode patches are impossible without bricking the app, so the patches are manifest/resource-only.
+- Verified with a Patcher smoke test that all three patches apply (`exception=null`), the manifest is edited as intended, and `classes.dex` stays byte-identical.
+- Saved reusable tooling in `scripts/` (`setup-tools.sh`, `analyze-apk.sh`, `smoke-test.sh`) and documented the packing analysis in `notes.md` / `known-issues.md`.
+
 ## 2026-12-19 (follow-up)
 
 - Fixed v1.0.1 regression where the exit menu and double-back-to-exit did nothing: `LVQ.b` was early-returned, and the exit handlers return immediately after calling it without finishing the activity.

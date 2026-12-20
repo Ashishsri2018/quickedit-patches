@@ -26,3 +26,11 @@ Project-specific caveats and Morphe patcher gotchas. Keep all caveats here rathe
 - Java 21 and Android SDK at `/opt/android-sdk` (`local.properties`) are required; offline builds work with `--offline`.
 - `kotlinx-coroutines` is runtime-only in the template, so the smoke-test harness needs it added temporarily.
 - No Android device/emulator is available; verification is DEX/manifest-based. Test APKs are unsigned and need signing for install.
+
+## HD Streamz 3.19-a (`topic.election.sector`)
+
+- The APK is packed (Ijiami-style `abcd` loader): `classes.dex` has a tampered header and only 5 stub classes; the real code is an encrypted ~5.3 MB payload. **Never add bytecode patches for this app** - a dex rebuild would keep only the stub classes and destroy the payload, bricking the app. Only manifest/resource patches (`resourceXml`) are safe; verify after any change that `classes.dex` is byte-identical between input and patched APK.
+- The packer checks file/dex/so integrity (`ABCD_FILE_CHECK`, `ABCD_DEX_SO_CHECK`), so an APK re-signed after patching may be refused at runtime. Untested: this sandbox has no Android device or emulator (no KVM).
+- `Remove telemetry` also disables Firebase Messaging (push notifications) because Firebase initialization is disabled as a whole; deselect the patch if notifications matter more than telemetry removal.
+- Ad removal is permission-level only: the app's ad code lives in the packed dex and declares no ad SDK components in the manifest.
+- Tools that strictly validate dex headers can choke on this APK; apktool 3.0.3, jadx 1.5.7, baksmali and aapt2 handle it.

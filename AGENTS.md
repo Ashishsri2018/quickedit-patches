@@ -1,7 +1,9 @@
 # AGENTS.md
 
-Morphe patch bundle for QuickEdit Text Editor 1.12.13 (`com.rhmsoft.edit`, `versionCode 286`).
-Two patches: `Remove ads` and `Remove telemetry`, in `patches/src/main/kotlin/app/quickedit/patches/`.
+Morphe patch bundle for two apps:
+
+- QuickEdit Text Editor 1.12.13 (`com.rhmsoft.edit`, `versionCode 286`): `Remove ads` and `Remove telemetry`, in `patches/src/main/kotlin/app/quickedit/patches/`.
+- HD Streamz 3.19-a (`topic.election.sector`, `versionCode 188`): `Remove ad permissions`, `Remove telemetry` and `Optimize`, in `patches/src/main/kotlin/app/hdstreamz/patches/`. Its APK is packed (encrypted `classes.dex`), so only manifest/resource patches are safe - read `notes.md` before touching it.
 
 ## Commands
 

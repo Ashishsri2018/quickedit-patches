@@ -139,3 +139,27 @@ baksmali d /tmp/qe-1.12.13/patched-dex/classes3.dex -o /tmp/qe-1.12.13/patched-s
 - Tools in PATH: `python`/`python3`, `java`/`javac`/`jshell` (JDK 21), `apktool`, `aapt2`, `baksmali`, `dexdump`, `gradlew`.
 - No Android device/emulator is available; validation is DEX/manifest-based. Patched APKs are unsigned (the original base signature is intentionally removed when the APK is rebuilt) and need signing for install.
 - Patcher jars are cached under `/root/.gradle/caches/modules-2/files-2.1/io.github.morpheapp/morphe-patcher/2.9.0/`.
+
+## HD Streamz 3.19-a (`topic.election.sector`)
+
+### Target facts
+- App: HD Streamz **3.19-a** (`versionCode 188`), package `topic.election.sector`, minSdk 24, targetSdk 36, single APK (`ApkFileType.APK`).
+- Source page: https://hdstreamz.ru/ (Download - Direct redirects to a rapid edge CDN). Working copy: `/data/workspace/hdstreamz/base.apk`.
+- Signing cert SHA-256: `5eaaca0a2c72ccc4c5e369d0009c98c44b638557f5f5c1eb67fec3feb4eba3bb` (DN `CN=HD, C=HK`).
+- Icon brand color: `0x3948AA` (dominant non-white color of `ic_launcher_round`).
+- Compose app; own code/activities use `com.android.core.a.*`, with activities disguised as `com.android.vending.a.*`.
+- Manifest is **not** protected: Firebase Analytics/Crashlytics/Messaging/RemoteConfig/Sessions/Installations + datatransport components, and ad/tracking permissions `Ad_ID`, `com.google.android.gms.permission.AD_ID`, `ACCESS_ADSERVICES_{AD_ID,ATTRIBUTION}`.
+
+### Packed DEX - why only manifest/resource patches are possible
+- `classes.dex` is packed: its header is tampered (`file_size`/`header_size`/`map_off` garbage) and only **5 classes** decode (`v/m/a,p,q,s,uu`). The stub is an Ijiami-style loader (`libijmDataEncryption` strings in `assets/libabcdProtect*.so`, XOR-0x10 string obfuscation, `ActivityThread.currentActivityThread` reflection, `DexFile`/`RandomAccessFile`).
+- The ~5.3 MB encrypted payload sits in `classes.dex` outside any class (entropy >= 7.8 from ~400 KB on). The 5 stub classes are only ~200 KB of smali, so the payload is not smali-representable.
+- Native loaders: `lib/<abi>/libabcd.so` plus manually loaded `assets/libabcdProtect*.so`; encrypted config in `abcd/libabcd.enc`, `abcd/libabcd2.enc`, `assets/libabcdProtect.{a,b,c}`, `abcdef/`.
+- Consequence: any dex rebuild reassembles only the 5 stub classes and **destroys the encrypted payload**. Morphe Patcher only rebuilds dex files whose smali changed, so resource-only patches are safe (verified: the patched APK keeps `classes.dex` byte-identical, MD5 `6d75b2c3996092024aa5c5005458544b`).
+- The packer performs file/dex/so integrity checks (`ABCD_FILE_CHECK`, `ABCD_DEX_SO_CHECK` strings), so a re-signed APK may be rejected at runtime. Not testable here: no device and no KVM, so no Android emulator.
+- Runtime unpacking (BlackDex/FART on a real ART device) is the only path to code-level analysis, and even unpacked code would not fingerprint-match the packed APK, so bytecode patches stay impossible unless the loader itself is bypassed.
+
+### Patches (manifest/resource level)
+- `app/hdstreamz/patches/ads/RemoveAdsPatch.kt` - removes `Ad_ID`, `com.google.android.gms.permission.AD_ID`, `ACCESS_ADSERVICES_{TOPICS,AD_ID,ATTRIBUTION}` and the `android.ext.adservices` uses-library.
+- `app/hdstreamz/patches/telemetry/RemoveTelemetryPatch.kt` - disables Firebase init/discovery/sessions/messaging, GMS Analytics/Measurement services and receivers, datatransport backend/scheduler components; removes `BIND_GET_INSTALL_REFERRER_SERVICE`.
+- `app/hdstreamz/patches/misc/OptimizePatch.kt` - disables the exported debug-only `androidx.compose.ui.tooling.PreviewActivity`.
+- Smoke test with `scripts/smoke-test.sh`: all three patches apply with `exception=null`.
